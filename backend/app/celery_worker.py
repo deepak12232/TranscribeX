@@ -223,7 +223,7 @@
 #         logger.info(f"✅ Local video ingestion pipeline completed successfully for task: {task_id}")
         
 #     except Exception as e:
-#         logger.error(f"Local video pipeline task failure -> {str(e)}")
+#         logger.exception("Local video pipeline task failure")
 #         tasks_col.update_one({"_id": task_id}, {"$set": {"status": "failed", "error": str(e)}})
 #     finally:
 #         if os.path.exists(temporary_video_path):
@@ -466,11 +466,12 @@ def process_local_video_task(task_id: str, user_id: str, temporary_video_path: s
             "created_at": datetime.utcnow()
         })
         
+   
         tasks_col.update_one({"_id": task_id}, {"$set": {"status": "completed"}})
         logger.info(f"✅ Local video ingestion pipeline completed successfully for task: {task_id}")
-        
+
     except Exception as e:
-        logger.error(f"Local video pipeline task failure -> {str(e)}")
+        logger.exception("Local video pipeline task failure")
         tasks_col.update_one({"_id": task_id}, {"$set": {"status": "failed", "error": str(e)}})
     finally:
         if os.path.exists(temporary_video_path):
