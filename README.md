@@ -452,9 +452,9 @@ backend/
 
 # 👨‍💻 Author
 
-**Shubham Mandal**
+**Deepak Chandravanshi**
 
-MCA Student At NIT Raipur| AI & Full Stack Developer
+B.Tech Student At NIT Raipur| AI & Full Stack Developer
 
 Passionate about building production-grade AI applications using FastAPI, LangChain, RAG, LLMs, Vector Databases, and Cloud Infrastructure.
 
