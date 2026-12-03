@@ -60,4 +60,5 @@ EXPOSE 8000
 
 # Base default container execution behavior (Overridden by docker-compose for the worker service)
 # CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
-CMD ["sh", "-c", "python -m celery -A app.celery_worker.celery_app worker --loglevel=info --pool=solo & exec uvicorn app.main:app --host 0.0.0.0 --port 8000"]
+# CMD ["sh", "-c", "python -m celery -A app.celery_worker.celery_app worker --loglevel=info --pool=solo & exec uvicorn app.main:app --host 0.0.0.0 --port 8000"]
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
