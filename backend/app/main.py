@@ -231,7 +231,7 @@ import os
 import uuid
 import logging
 from typing import Dict, Any, List
-from fastapi import FastAPI, HTTPException, status, Depends, UploadFile, File
+from fastapi import FastAPI, HTTPException, status, Depends, UploadFile, File, BackgroundTasks
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.concurrency import run_in_threadpool
 from pydantic import BaseModel, EmailStr, Field
@@ -456,6 +456,7 @@ def get_chat_history(task_id: str, current_user: dict = Depends(get_current_user
 
 @app.post("/api/upload-video", status_code=status.HTTP_202_ACCEPTED)
 async def upload_local_video(
+    background_tasks: BackgroundTasks,
     file: UploadFile = File(...),
     language: str = "english",
     current_user: dict = Depends(get_current_user)
@@ -496,5 +497,5 @@ async def upload_local_video(
 
     tasks_col.insert_one({"_id": task_id, "status": "processing", "created_at": datetime.utcnow()})
     
-    process_local_video_task.delay(task_id, current_user["id"], temporary_video_path, language.lower().strip())
+    background_tasks.add_task(process_local_video_task.run, task_id, current_user["id"], temporary_video_path, language.lower().strip())
     return {"task_id": task_id, "status": "processing"}
