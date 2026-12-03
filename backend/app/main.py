@@ -253,7 +253,11 @@ logger = logging.getLogger(__name__)
 app = FastAPI(title="AI Video Assistant Authenticated API")
 
 # 1. Fallback base domains list
-origins = ["https://www.transcribex.me", "https://transcribex.me"]
+origins = [
+    "https://www.transcribex.me",
+    "https://transcribex.me",
+    "https://transcribex-frontend.vercel.app"
+]
 
 # 2. Try to append domains dynamically from environment settings if present
 raw_origins = os.getenv("ALLOWED_ORIGINS")
